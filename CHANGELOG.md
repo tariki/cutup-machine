@@ -2,6 +2,10 @@
 
 このプロジェクトの変更履歴を記録します。[Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) の形式に準拠します。
 
+## 0.5.0
+
+- Cloud Runへのデプロイ手順書(`docs/deploy.md`)を追加し、ホスティング先をGoogle Cloud Runに決定
+
 ## 0.4.0
 
 - Dockerイメージ化を実装(マルチステージビルド、`node:24-alpine`ベース。`docker build`・`docker run`でWeb UIとAPIを起動できる)

@@ -211,6 +211,7 @@ tests/integration/
 - `repository-structure.md`: リポジトリ構造定義書(本ドキュメント)
 - `development-guidelines.md`: 開発ガイドライン
 - `glossary.md`: 用語集
+- `deploy.md`: Cloud Runデプロイ手順
 
 ## ファイル配置規則
 
