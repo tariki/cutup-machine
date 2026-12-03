@@ -2,6 +2,11 @@
 
 このプロジェクトの変更履歴を記録します。[Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) の形式に準拠します。
 
+## 0.6.0
+
+- 「このアプリについて」ページ(`/about`)を追加(カットアップ技法の説明・生成結果の注意事項・出典とライセンス・APIの利用規約・プライバシーポリシー)
+- API仕様書(`GET /api/docs`)を、生成AI向けのJSONから人間が読めるHTMLページに変更
+
 ## 0.5.0
 
 - Cloud Runへのデプロイ手順書(`docs/deploy.md`)を追加し、ホスティング先をGoogle Cloud Runに決定
