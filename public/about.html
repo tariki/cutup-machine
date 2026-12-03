@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+  Copyright (c) 2026 Tomohiko Ariki
+  Licensed under the MIT License. See LICENSE file in the project root for details.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>このアプリについて - カットアップメーカー</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700;800&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DotGothic16&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="board">
+      <nav class="site-nav" aria-label="ページ">
+        <a href="/">トップ</a>
+        <a href="/about" aria-current="page">このアプリについて</a>
+        <a href="/api/docs">API仕様書</a>
+      </nav>
+
+      <header class="masthead page-masthead">
+        <h1 class="tab-label page-title">このアプリについて</h1>
+      </header>
+
+      <main>
+        <nav aria-label="目次" class="toc">
+          <ul>
+            <li><a href="#technique">カットアップ技法とは</a></li>
+            <li><a href="#notes">生成結果についての注意事項</a></li>
+            <li><a href="#credits">出典とライセンス</a></li>
+            <li><a href="#api-terms">APIの利用規約</a></li>
+            <li><a href="#privacy">プライバシーポリシー</a></li>
+          </ul>
+        </nav>
+
+        <section id="technique" class="desk-section" aria-labelledby="technique-heading">
+          <h2 id="technique-heading" class="tab-label">カットアップ技法とは</h2>
+          <div class="paper-card prose">
+            <p>
+              カットアップ技法は、既存の文章を切り離して組み替え、新しい文章を作る手法です。文学ではウィリアム・バロウズらが用いたことで知られています。
+            </p>
+            <p>
+              このアプリでは、入力された複数の文章を形態素解析(kuromoji)で単語に分割し、マーコフ連鎖というモデルで「直前のN個の単語の次にどの単語が来やすいか」を学習します。生成時はこの学習結果から、単語をランダムに1つずつつないで新しい文章を組み立てます。「直前のN個」のNが「連鎖の長さ」パラメータです。
+            </p>
+          </div>
+        </section>
+
+        <section id="notes" class="desk-section" aria-labelledby="notes-heading">
+          <h2 id="notes-heading" class="tab-label">生成結果についての注意事項</h2>
+          <div class="paper-card prose">
+            <ul>
+              <li>生成にはランダムな選択が含まれるため、同じ入力でも毎回異なる結果になります。</li>
+              <li>
+                「語数上限」はあくまで上限であり、必ずその語数まで生成される保証ではありません。学習データに無い単語の並びに行き着いた場合や、文の終端がランダムに選ばれた場合、それより前に生成が終了することがあります。元テキストを増やす・長くする、または「連鎖の長さ」を小さくすると、生成される文章が長くなりやすくなります。
+              </li>
+              <li>生成される文章は、入力された元テキストの単語を並べ替えたものです。入力に含まれない新しい情報を追加するものではありません。</li>
+              <li>入力する元テキストの著作権・利用許諾については、利用者ご自身の判断と責任でお使いください。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="credits" class="desk-section" aria-labelledby="credits-heading">
+          <h2 id="credits-heading" class="tab-label">出典とライセンス</h2>
+          <div class="paper-card prose">
+            <p>
+              このアプリのソースコードは、MITライセンスで
+              <a href="https://github.com/tariki/cutup-machine">GitHub</a>
+              に公開しています。
+            </p>
+            <p>
+              依存ライブラリは、それぞれのライセンスに従います: Hono・zod(MIT
+              License)、kuromoji(Apache License 2.0、形態素解析と辞書データに使用)。
+            </p>
+            <p>
+              生成中に再生される効果音は、フリー効果音素材サイト
+              <a href="https://www.digipot.net/">digipot.net</a>
+              が公開する「ハサミの音」を加工して使用しています。
+            </p>
+          </div>
+        </section>
+
+        <section id="api-terms" class="desk-section" aria-labelledby="api-terms-heading">
+          <h2 id="api-terms-heading" class="tab-label">APIの利用規約</h2>
+          <div class="paper-card prose">
+            <p>
+              変換のAPI(<code>POST /api/generate</code>)は、認証なしで誰でも使えます。使い方は
+              <a href="/api/docs">API仕様書</a>
+              をご覧ください。
+            </p>
+            <ul>
+              <li>送信元ごとに1分間10回までのレート制限があります(超過時は429を返します)。</li>
+              <li>結果の正しさ・適切さ、サービスの継続は保証しません。</li>
+              <li>利用制限やAPIの内容は、予告なく変えることがあります(変更は<code>CHANGELOG.md</code>に記録します)。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="privacy" class="desk-section" aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading" class="tab-label">プライバシーポリシー</h2>
+          <div class="paper-card prose">
+            <ul>
+              <li>入力した文章と生成結果は、サーバーに保存しません(リクエストの処理が終わると同時に破棄します)。</li>
+              <li>利用制限のため、送信元IPアドレスを直近1分間だけメモリ上に保持します。ログには出力しません。</li>
+              <li>アクセス解析機能は使用していません。</li>
+              <li>
+                このアプリはGoogle Cloud(Cloud Run)で動いています。Google
+                Cloudの標準機能により、アクセスの記録(接続元IPアドレス、ブラウザの情報(User-Agent)、参照元、アクセスしたURL、日時)が自動的に記録され、一定期間(Google
+                Cloudの既定では30日間)保持されます。開発者は、障害の調査のためにだけこれを見ます。
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

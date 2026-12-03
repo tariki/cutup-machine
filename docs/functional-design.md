@@ -332,7 +332,7 @@ POST /api/generate
 
 ### APIドキュメント
 
-`GET /api/docs` でリクエスト/レスポンス仕様を公開する(PRDの「API仕様のドキュメント公開」要件に対応)。
+`GET /api/docs` でリクエスト/レスポンス仕様を公開する(PRDの「API仕様のドキュメント公開」要件に対応)。人間が読めるよう、エンドポイント・リクエスト/レスポンス形式・エラーコード・レート制限を表形式にまとめたHTMLページとして返す(`src/api/routes/docs.ts`の`API_DOCS`オブジェクトを単一の情報源とし、表示形式のみHTML化している)。サイトの他ページ(`/`・`/about`)への相互リンクを持つ。
 
 ## アルゴリズム設計
 
@@ -412,6 +412,8 @@ function generate(chain: MarkovChain, chainLength: number, maxWords: number): st
 | 生成パラメータ(任意設定) | 語数上限・連鎖の長さ | 数値入力(デフォルト値を表示) |
 | 生成ボタン | クリックで生成を開始 | ボタン |
 
+**ナビゲーション**: 画面上部に「トップ」「このアプリについて」「API仕様書」への3リンクのナビゲーションを表示する。「入力→生成」の操作フロー自体はこのナビゲーションへの遷移を必要とせず、トップ画面内で完結する(PRDのユーザビリティ要件「ワンビュー完結」を参照)。
+
 ### インタラクティブモード
 
 **操作フロー**:
@@ -457,6 +459,20 @@ function withMinimumDuration<T>(promise: Promise<T>, minimumMs: number): Promise
 **依存関係**: なし(ブラウザ標準の`HTMLAudioElement`)
 
 **実装上の注記**: `public/main.js`はビルドなしの素のJavaScript(ESモジュール不使用)のため、上記インターフェースはTypeScriptのクラス構文ではなく`createSoundEffectPlayer(src)`という軽量なファクトリ関数(`{ start, stop }`を返す)として実装している。`withMinimumDuration<T>`も同様に、型パラメータを持たない`waitForMinimumDuration(startedAt, minimumMs)`として実装している。挙動はいずれも本セクションの設計と等価。
+
+### 「このアプリについて」ページ
+
+**目的**: PRDの「「このアプリについて」ページ」要件を実現する。カットアップ技法の説明・生成結果に関する注意事項・出典とライセンス・APIの利用規約・プライバシーポリシーを1ページにまとめ、目次(ページ内リンク)で各セクションに移動できるようにする。
+
+**実装方針**: 動的なデータを持たない静的コンテンツのため、`public/about.html`として配置し、既存の`serveStatic`ミドルウェアで配信する(新規のAPIルートは追加しない。`docs/repository-structure.md`の`public/`の役割を参照)。`index.html`と同じナビゲーションから遷移でき、`/api/docs`とも相互リンクする。
+
+**記載内容と実装の対応**:
+| セクション | 内容の裏付け |
+|-----------|-------------|
+| 生成結果についての注意事項 | マーコフ連鎖の生成アルゴリズム(本書「マーコフ連鎖による文章生成」)。`maxWords`は上限であり保証ではないことを明記する |
+| 出典とライセンス | `LICENSE`(MIT)、依存ライブラリのライセンス、効果音素材の出典(本書「効果音」) |
+| APIの利用規約 | レート制限(`src/config/limits.ts`)、`/api/docs`へのリンク |
+| プライバシーポリシー | データ永続化戦略・レート制限の実装(`docs/architecture.md`の「データ永続化戦略」「セキュリティアーキテクチャ」、`src/api/middleware/rateLimiter.ts`)、Cloud Runの標準アクセスログ(`docs/deploy.md`でホスティング先をCloud Runに確定) |
 
 ## パフォーマンス最適化
 

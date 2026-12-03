@@ -24,6 +24,8 @@ export function createApp(tokenizer: Tokenizer): Hono {
   app.route('/api/generate', createGenerateRoute(tokenizer));
   app.route('/api/docs', createDocsRoute());
 
+  app.get('/about', serveStatic({ path: './public/about.html' }));
+
   app.use('/sounds/*', wavContentType());
   app.use('/*', serveStatic({ root: './public' }));
 
