@@ -19,6 +19,7 @@ cutup-machine/
 │   └── launcher.ts             # SEA実行ファイル向けの起動前処理(ポート選定・辞書展開・ブラウザ自動起動)
 ├── public/                     # 静的フロントエンド(ビルド不要な素のHTML/CSS/JS)
 │   ├── index.html
+│   ├── about.html              # 「このアプリについて」ページ(docs/functional-design.mdを参照)
 │   ├── main.js
 │   ├── styles.css
 │   └── sounds/
@@ -157,6 +158,7 @@ api/
 
 **配置ファイル**:
 - `index.html`: 入力フォームと結果表示エリア
+- `about.html`: 「このアプリについて」ページ(動的データを持たない静的ページ。`docs/functional-design.md`の「「このアプリについて」ページ」を参照)
 - `main.js`: `/api/generate`の呼び出しとDOM操作
 - `styles.css`: スタイル
 - `sounds/cut.wav`: 生成時の効果音(`docs/functional-design.md`の「効果音」を参照)
@@ -192,7 +194,10 @@ tests/unit/
 ```
 tests/integration/
 └── api/
-    └── generate.test.ts
+    ├── generate.test.ts
+    ├── sounds.test.ts
+    ├── about.test.ts
+    └── docs.test.ts
 ```
 
 #### e2e/

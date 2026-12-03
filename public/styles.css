@@ -471,6 +471,125 @@ button,
 }
 
 /* ==========================================================================
+   ナビゲーション(トップ/このアプリについて/API仕様書)
+   ========================================================================== */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.4rem;
+  font-family: var(--font-gothic);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.site-nav a {
+  color: #cdc3ab;
+  text-decoration: none;
+  padding: 0.3em 0.1em;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover {
+  color: var(--paper);
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--tape);
+  border-bottom-color: var(--tape);
+}
+
+/* ==========================================================================
+   読み物ページ(このアプリについて・API仕様書)
+   ========================================================================== */
+.page-masthead {
+  text-align: center;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.page-title {
+  font-size: 1.3rem;
+}
+
+.toc {
+  margin-bottom: 2rem;
+}
+
+.toc ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-gothic);
+  font-size: 0.9rem;
+}
+
+.toc a {
+  color: var(--paper);
+  text-decoration: underline dashed;
+  text-underline-offset: 0.2em;
+}
+
+.prose {
+  font-family: var(--font-mincho);
+}
+
+.prose p,
+.prose ul,
+.prose dl,
+.prose table {
+  margin: 0 0 1rem;
+}
+
+.prose p:last-child,
+.prose ul:last-child,
+.prose dl:last-child,
+.prose table:last-child {
+  margin-bottom: 0;
+}
+
+.prose ul {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose a {
+  color: var(--cut-dark);
+  text-decoration: underline;
+}
+
+.prose code {
+  font-family: var(--font-dot);
+  background: var(--paper-b);
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-gothic);
+  font-size: 0.9rem;
+}
+
+.prose table td {
+  padding: 0.5em 0.6em;
+  border-bottom: 1px solid var(--paper-b);
+  vertical-align: top;
+}
+
+.prose table td:first-child {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* ==========================================================================
    アクセシビリティ
    ========================================================================== */
 a:focus-visible,
