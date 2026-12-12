@@ -2,6 +2,8 @@
 
 複数の文章からカットアップ技法(マーコフ連鎖による単語単位の再構成)で新しい文章を生成するWebアプリです。詳細は `docs/` 配下のドキュメントを参照してください。
 
+Google Cloud Run上で公開しています: https://cutup-machine-974962552903.asia-northeast1.run.app/ (デプロイ手順は `docs/deploy.md` を参照)
+
 ![2つの元テキストから文章を生成したWeb UIの画面](docs/images/screenshot.png)
 
 - `docs/product-requirements.md` - プロダクト要求定義書
